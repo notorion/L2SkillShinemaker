@@ -1,0 +1,411 @@
+diff --git dist/game/data/stats/skills/31200-31299.xml dist/game/data/stats/skills/31200-31299.xml
+--- dist/game/data/stats/skills/31200-31299.xml
++++ dist/game/data/stats/skills/31200-31299.xml
+@@ -2134,12 +2134,6 @@
+ 				<mode>PER</mode>
+ 			</effect>
+ 			<effect name="MagicCriticalRate">
+-				<amount>
+-					<value level="1">50</value>
+-				</amount>
+-				<mode>PER</mode>
+-			</effect>
+-			<effect name="AreaOfEffectDamageDefence">
+ 				<amount>
+ 					<value level="1">5</value>
+ 				</amount>
+@@ -2779,6 +2773,34 @@
+ 				</power>
+ 				<overHit>true</overHit>
+ 			</effect>
++			<effect name="MagicalDamageByAbnormalSlot">
++				<power>
++					<value level="1">76</value>
++					<value level="2">80</value>
++					<value level="3">84</value>
++					<value level="4">89</value>
++					<value level="5">93</value>
++					<value level="6">98</value>
++					<value level="7">103</value>
++					<value level="8">109</value>
++					<value level="9">115</value>
++				</power>
++				<abnormalType>FANTASIA_RING</abnormalType>
++			</effect>
++			<effect name="MagicalDamageByAbnormalSlot">
++				<power>
++					<value level="1">76</value>
++					<value level="2">80</value>
++					<value level="3">84</value>
++					<value level="4">89</value>
++					<value level="5">93</value>
++					<value level="6">98</value>
++					<value level="7">103</value>
++					<value level="8">109</value>
++					<value level="9">115</value>
++				</power>
++				<abnormalType>FUNKY_STAR</abnormalType>
++			</effect>
+ 		</effects>
+ 	</skill>
+ 	<skill id="31267" toLevel="9" name="Fantasia Ring">
+@@ -3036,6 +3058,7 @@
+ 		<targetType>ENEMY</targetType>
+ 		<abnormalTime>20</abnormalTime>
+ 		<abnormalType>FANTASIA_RING</abnormalType>
++		<activateRate>70</activateRate>
+ 		<abnormalVisualEffect>H_SHINEM_DEBUFFA_AVE</abnormalVisualEffect>
+ 		<affectLimit>5-12</affectLimit>
+ 		<affectObject>NOT_FRIEND</affectObject>
+@@ -3359,7 +3382,9 @@
+ 		<icon>icon.maker_skill_debuff_2</icon>
+ 		<operateType>A2</operateType>
+ 		<targetType>ENEMY</targetType>
+-		<abnormalTime>20</abnormalTime>
++		<abnormalTime>10</abnormalTime>
++		<abnormalType>FUNKY_STAR</abnormalType>
++		<activateRate>70</activateRate>
+ 		<abnormalVisualEffect>H_SHINEM_DEBUFFB_AVE</abnormalVisualEffect>
+ 		<affectLimit>6-12</affectLimit>
+ 		<affectObject>NOT_FRIEND</affectObject>
+@@ -3478,6 +3503,7 @@
+ 		<operateType>A2</operateType>
+ 		<targetType>ENEMY</targetType>
+ 		<abnormalTime>10</abnormalTime>
++		<activateRate>60</activateRate>
+ 		<activateRate>80</activateRate>
+ 		<affectLimit>6-12</affectLimit>
+ 		<affectObject>NOT_FRIEND</affectObject>
+@@ -3527,6 +3553,14 @@
+ 				<chance>100</chance>
+ 			</effect>
+ 			<effect name="DisableTargeting" />
++			<effect name="PveMagicalSkillDefenceBonus">
++				<amount>-10</amount>
++				<mode>PER</mode>
++			</effect>
++			<effect name="PvpMagicalSkillDefenceBonus">
++				<amount>-10</amount>
++				<mode>PER</mode>
++			</effect>
+ 		</effects>
+ 	</skill>
+ 	<skill id="31271" toLevel="9" name="Figure Fiesta">
+@@ -3724,6 +3758,7 @@
+ 		<targetType>SELF</targetType>
+ 		<abnormalLevel>1</abnormalLevel>
+ 		<abnormalTime>3</abnormalTime>
++		<activateRate>60</activateRate>
+ 		<abnormalVisualEffect>H_SHINEM_WEAKNESS_AVE</abnormalVisualEffect>
+ 		<activateRate>
+ 			<value fromLevel="1" toLevel="9">40</value>
+@@ -3789,7 +3824,7 @@
+ 			</effect>
+ 			<effect name="MagicCriticalRate">
+ 				<amount>
+-					<value fromLevel="1" toLevel="9">15</value>
++					<value fromLevel="1" toLevel="9">-15</value>
+ 				</amount>
+ 				<mode>PER</mode>
+ 			</effect>
+@@ -4986,6 +5021,7 @@
+ 		</abnormalLevel>
+ 		<abnormalTime>5</abnormalTime>
+ 		<abnormalType>FANTASIA_RING</abnormalType>
++		<activateRate>70</activateRate>
+ 		<affectLimit>5-12</affectLimit>
+ 		<affectObject>NOT_FRIEND</affectObject>
+ 		<affectRange>200</affectRange>
+@@ -5055,6 +5091,14 @@
+ 				<mode>PER</mode>
+ 			</effect>
+ 			<!-- TODO: Additionally, basic attack/ skill range -80 if your target is a character. -->
++			<effect name="PhysicalAttackRange" fromLevel="9" toLevel="9">
++				<amount>-80</amount>
++				<mode>DIFF</mode>
++			</effect>
++			<effect name="SkillBonusRange" fromLevel="9" toLevel="9">
++				<amount>-80</amount>
++				<mode>DIFF</mode>
++			</effect>
+ 		</effects>
+ 	</skill>
+ 	<skill id="31276" toLevel="9" name="Funky Star">
+@@ -5469,6 +5513,9 @@
+ 		<operateType>A2</operateType>
+ 		<targetType>ENEMY</targetType>
+ 		<abnormalTime>5</abnormalTime>
++		<abnormalType>STUN</abnormalType>
++		<abnormalVisualEffect>STUN</abnormalVisualEffect>
++		<activateRate>60</activateRate>
+ 		<activateRate>80</activateRate>
+ 		<affectLimit>5-12</affectLimit>
+ 		<affectObject>NOT_FRIEND</affectObject>
+@@ -5481,6 +5528,7 @@
+ 		<fanRange>0;0;800;50</fanRange> <!-- Casts the skill in a straight line -->
+ 		<hitTime>5500</hitTime>
+ 		<isDebuff>true</isDebuff>
++		<trait>SHOCK</trait>
+ 		<isMagic>1</isMagic> <!-- Magic Skill -->
+ 		<magicLevel>
+ 			<value level="1">105</value>
+@@ -5514,6 +5562,9 @@
+ 					<value level="4">770</value>
+ 				</power>
+ 				<overHit>true</overHit>
++			</effect>
++			<effect name="BlockActions">
++				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
+ 			</effect>
+ 		</effects>
+ 	</skill>
+@@ -5711,6 +5762,8 @@
+ 		<operateType>A2</operateType>
+ 		<targetType>ENEMY</targetType>
+ 		<abnormalTime>5</abnormalTime>
++		<abnormalType>SILENCE</abnormalType>
++		<activateRate>60</activateRate>
+ 		<activateRate>40</activateRate>
+ 		<affectObject>NOT_FRIEND</affectObject>
+ 		<affectScope>RANGE</affectScope>
+@@ -5774,6 +5827,7 @@
+ 				</power>
+ 				<overHit>true</overHit>
+ 			</effect>
++			<effect name="BlockControl" />
+ 		</effects>
+ 	</skill>
+ 	<skill id="31280" toLevel="9" name="Trick Fiesta">
+@@ -6018,6 +6072,9 @@
+ 				<skillId>31313</skillId> <!-- Illusion Fiesta -->
+ 				<skillLevel>1</skillLevel>
+ 			</effect>
++			<effect name="DispelBySlot">
++				<dispel>INVINCIBILITY_SPECIAL,-1;INVINCIBILITY,-1;ABNORMAL_INVINCIBILITY,-1</dispel>
++			</effect>
+ 		</effects>
+ 	</skill>
+ 	<skill id="31281" toLevel="2" name="Bright Jump">
+@@ -6070,7 +6127,10 @@
+ 		<conditions>
+ 			<condition name="OpBlink">
+ 				<direction>FRONT</direction>
+-				<range>300</range>
++				<range>
++					<value level="1">300</value>
++					<value level="2">350</value>
++				</range>
+ 			</condition>
+ 		</conditions>
+ 		<effects>
+@@ -6142,7 +6202,10 @@
+ 			<effect name="Blink">
+ 				<!-- Teleport to Back -->
+ 				<angle>0</angle>
+-				<range>300</range>
++				<range>
++					<value level="1">300</value>
++					<value level="2">350</value>
++				</range>
+ 			</effect>
+ 			<effect name="CallSkill">
+ 				<skillId>31309</skillId> <!-- Jump Sickness -->
+@@ -6696,7 +6759,6 @@
+ 			<value level="2">10</value>
+ 			<value level="3">10</value>
+ 		</abnormalTime>
+-		<abnormalTime>10</abnormalTime>
+ 		<abnormalVisualEffect>H_SHINEM_SHIELD_AVE</abnormalVisualEffect>
+ 		<affectScope>SINGLE</affectScope>
+ 		<basicProperty>NONE</basicProperty>
+@@ -6761,6 +6823,12 @@
+ 				<slot>DEBUFF</slot>
+ 			</effect>
+ 		</effects>
++		<endEffects>
++			<effect name="CallSkill" fromLevel="3" toLevel="3">
++				<skillId>31314</skillId>
++				<skillLevel>1</skillLevel>
++			</effect>
++		</endEffects>
+ 	</skill>
+ 	<skill id="31286" toLevel="4" name="Mana Twinkle">
+ 		<!-- Level 1: Maker's unique magic transforms damage. Received damage -65%, blocks the rest by consuming MP. Consumes 50 MP per sec. The effect is cancelled when MP drops to 0. -->
+@@ -7350,8 +7418,8 @@
+ 		<effects>
+ 			<effect name="Reuse">
+ 				<amount>
+-					<value level="1">10</value>
+-					<value level="2">10</value>
++					<value level="1">-10</value>
++					<value level="2">-10</value>
+ 				</amount>
+ 				<mode>PER</mode>
+ 				<weaponType>
+@@ -7405,8 +7473,8 @@
+ 		<effects>
+ 			<effect name="Reuse">
+ 				<amount>
+-					<value level="1">10</value>
+-					<value level="2">10</value>
++					<value level="1">-10</value>
++					<value level="2">-10</value>
+ 				</amount>
+ 				<mode>PER</mode>
+ 				<weaponType>
+@@ -7486,6 +7554,7 @@
+ 					<value level="7">40</value>
+ 					<value level="8">40</value>
+ 				</amount>
++				<mode>PER</mode>
+ 				<weaponType>
+ 					<item>SWORD</item>
+ 					<item>BOW</item>
+@@ -7756,48 +7825,19 @@
+ 				<attribute>DARK</attribute>
+ 			</effect>
+ 			<effect name="DefenceTrait">
+-				<HOLD>
+-					<value level="1">40</value>
+-					<value level="2">40</value>
+-					<value level="3">40</value>
+-					<value level="4">40</value>
+-				</HOLD>
+-				<PARALYZE>
+-					<value level="1">40</value>
+-					<value level="2">40</value>
+-					<value level="3">40</value>
+-					<value level="4">40</value>
+-				</PARALYZE>
+-				<POISON>
+-					<value level="1">40</value>
+-					<value level="2">40</value>
+-					<value level="3">40</value>
+-					<value level="4">40</value>
+-				</POISON>
+-				<SHOCK>
+-					<value level="1">40</value>
+-					<value level="2">40</value>
+-					<value level="3">40</value>
+-					<value level="4">40</value>
+-				</SHOCK>
+-				<SLEEP>
+-					<value level="1">40</value>
+-					<value level="2">40</value>
+-					<value level="3">40</value>
+-					<value level="4">40</value>
+-				</SLEEP>
+-				<BLEED>
+-					<value level="1">40</value>
+-					<value level="2">40</value>
+-					<value level="3">40</value>
+-					<value level="4">40</value>
+-				</BLEED>
+-				<DERANGEMENT>
+-					<value level="1">40</value>
+-					<value level="2">40</value>
+-					<value level="3">40</value>
+-					<value level="4">40</value>
+-				</DERANGEMENT>
++				<HOLD>30</HOLD>
++				<PARALYZE>30</PARALYZE>
++				<POISON>30</POISON>
++				<SHOCK>30</SHOCK>
++				<SLEEP>30</SLEEP>
++				<BLEED>30</BLEED>
++				<DERANGEMENT>30</DERANGEMENT>
++				<DISARM>30</DISARM>
++				<KNOCKBACK>30</KNOCKBACK>
++				<KNOCKDOWN>30</KNOCKDOWN>
++				<AIRBIND>30</AIRBIND>
++				<PULL>30</PULL>
++				<AGGRESSION>30</AGGRESSION>
+ 			</effect>
+ 			<effect name="Reuse">
+ 				<value level="1">-20</value>
+@@ -7818,6 +7858,11 @@
+ 			<effect name="StatUp">
+ 				<amount>5</amount>
+ 				<stat>INT</stat>
++			</effect>
++			<effect name="TriggerSkillByDeathBlow">
++				<chance>100</chance>
++				<skillId>31310</skillId>
++				<skillLevel>1</skillLevel>
+ 			</effect>
+ 		</effects>
+ 	</skill>
+diff --git dist/game/data/stats/skills/31300-31399.xml dist/game/data/stats/skills/31300-31399.xml
+--- dist/game/data/stats/skills/31300-31399.xml
++++ dist/game/data/stats/skills/31300-31399.xml
+@@ -1576,14 +1576,14 @@
+ 		<effects>
+ 			<effect name="Reuse">
+ 				<amount>
+-					<value level="1">10</value>
+-					<value level="2">10</value>
++					<value level="1">-10</value>
++					<value level="2">-10</value>
+ 				</amount>
+ 				<mode>PER</mode>
+ 				<weaponType>
+ 					<item>SWORD</item>
+ 					<item>BOW</item>
+-					<item>DUALBLUNT</item>
++					<item>ANCIENTSWORD</item>
+ 				</weaponType>
+ 			</effect>
+ 			<effect name="MagicalSkillPower">
+@@ -1595,7 +1595,7 @@
+ 				<weaponType>
+ 					<item>SWORD</item>
+ 					<item>BOW</item>
+-					<item>DUALBLUNT</item>
++					<item>ANCIENTSWORD</item>
+ 				</weaponType>
+ 			</effect>
+ 		</effects>
+@@ -1637,9 +1637,11 @@
+ 		<reuseDelay>300000</reuseDelay>
+ 		<staticReuse>true</staticReuse>
+ 		<effects>
+-			<effect name="HealEffect">
+-				<amount>30</amount>
+-				<mode>PER</mode>
++			<effect name="HealPercent">
++				<power>30</power>
++			</effect>
++			<effect name="ManaHealPercent">
++				<power>30</power>
+ 			</effect>
+ 		</effects>
+ 	</skill>
+@@ -1949,7 +1951,7 @@
+ 		<!-- Level 9 - SubLevel 1020 (+20% Chance): The Trick Fiesta effect. For 10 sec., blocks invincibility. <font color="ECECEC">Invincibility Block</font>. Blocks the following buff types:. <font color="B09B79">Invincibility. Immunity to debuffs. Debuff barrier. Debuff Resistance bonus</font>. Base success rate: 70%. Inflicted status: Debilitation. -->
+ 		<icon>icon.maker_skill_weakness_2</icon>
+ 		<operateType>A2</operateType>
+-		<targetType>SELF</targetType>
++		<targetType>ENEMY</targetType>
+ 		<abnormalTime>10</abnormalTime>
+ 		<affectScope>SINGLE</affectScope>
+ 		<isDebuff>true</isDebuff>
+@@ -1977,10 +1979,18 @@
+ 	<skill id="31314" toLevel="1" name="Shining Defense Time">
+ 		<!-- Colorful figures block one attack. -->
+ 		<icon>icon.maker_defence_buff2</icon>
+-		<operateType>A1</operateType>
++		<operateType>A2</operateType>
++		<targetType>SELF</targetType>
++		<abnormalTime>5</abnormalTime>
++		<affectScope>SINGLE</affectScope>
+ 		<effectPoint>687</effectPoint>
+ 		<isMagic>1</isMagic> <!-- Magic Skill -->
+ 		<reuseDelay>300000</reuseDelay>
++		<effects>
++			<effect name="AbnormalShield">
++				<times>1</times>
++			</effect>
++		</effects>
+ 	</skill>
+ 	<skill id="31315" toLevel="1" name="Stab 1">
+ 		<!-- Attack power +100%, Perfection power +500%. Perfection trigger rate +30%, Skill Critical Rate +15% -->
